@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #f5f5f5;
+
+    /* CENTER EVERYTHING */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Container */
+.container {
+    width: 90%;
+    max-width: 500px;
+    margin-top: 0;
+}
+
+/* Hidden sections */
+.hidden {
+    display: none;
+}
+
+/* Button styling */
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    background: gold;
+    color: black;
+    transition: 0.3s;
+    margin: 8px;
+}
+
+button:hover {
+    background: #ffd700;
+    transform: scale(1.1);
+}
+
+/* Rose animation */
+.rose {
+    font-size: 70px;
+    animation: float 2s infinite ease-in-out;
+}
+
+/* Teddy animation */
+.teddy {
+    font-size: 100px;
+    animation: bounce 1.5s infinite;
+}
+
+/* Animations */
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* Fade animation */
+.fade {
+    animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+    .container {
+        width: 95%;
+    }
+
+    h1, h2 {
+        font-size: 22px;
+    }
+
+    button {
+        font-size: 16px;
+        padding: 10px 18px;
+    }
+
+    .rose {
+        font-size: 60px;
+    }
+
+    .teddy {
+        font-size: 90px;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Step 1 -->
+    <div id="step1" class="fade">
+        <h1>Hey My Love ❤️</h1>
+        <p>I planned something special for you ✨</p>
+        <button onclick="nextStep(2)">Start Surprise 😍</button>
+    </div>
+
+    <!-- Step 2 -->
+    <div id="step2" class="hidden fade">
+        <div class="rose">🌹</div>
+        <p>This rose is just for you ❤️</p>
+        <button onclick="nextStep(3)">Next ➡️</button>
+    </div>
+
+    <!-- Step 3 -->
+    <div id="step3" class="hidden fade">
+        <h2>Do you love me? 😏</h2>
+        <button onclick="nextStep(4)">Yes 😍</button>
+        <button onclick="shake()">No 😡</button>
+    </div>
+
+    <!-- Step 4 -->
+    <div id="step4" class="hidden fade">
+        <div class="teddy">🧸</div>
+        <p>Big teddy for my cute teddy 🧸💖</p>
+        <button onclick="nextStep(5)">Next ➡️</button>
+    </div>
+
+    <!-- Step 5 -->
+    <div id="step5" class="hidden fade">
+        <h2>Who is the most beautiful girl? 💖</h2>
+        <button onclick="nextStep(6)">Me 😘</button>
+        <button onclick="shake()">Someone else 😏</button>
+    </div>
+
+    <!-- Final Step -->
+    <div id="step6" class="hidden fade">
+        <h1>🎂 Happy Birthday ❤️</h1>
+        <p>You are my everything 💕</p>
+        <p>I love you forever 😘</p>
+        <button onclick="goNext()" style="margin-top:20px;">Continue ➜</button>
+    </div>
+
+</div>
+
+<script>
+function nextStep(step) {
+    for (let i = 1; i <= 6; i++) {
+        document.getElementById("step" + i).classList.add("hidden");
+    }
+    document.getElementById("step" + step).classList.remove("hidden");
+}
+
+function shake() {
+    alert("Are you sure? 😜 Try again!");
+}
+
+function goNext(){
+    localStorage.setItem("nextPage", "page5.html");
+    setTimeout(()=>{
+        window.location.href = "loading.html";
+    }, 100);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pop Green Balloons</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: radial-gradient(circle, #111, #000);
+      font-family: Arial;
+    }
+
+    canvas {
+      display: block;
+    }
+
+    #title {
+      position: absolute;
+      top: 10px;
+      width: 100%;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      color: white;
+      letter-spacing: 1px;
+    }
+
+    #hud {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      color: white;
+      font-size: 18px;
+    }
+
+    #centerMsg {
+      position: absolute;
+      top: 40%;
+      width: 100%;
+      text-align: center;
+      font-size: 55px;
+      font-weight: bold;
+      color: #00ff99;
+      display: none;
+      animation: pop 1s ease;
+    }
+
+    #finalMsg {
+      position: absolute;
+      top: 35%;
+      width: 100%;
+      text-align: center;
+      font-size: 40px;
+      font-weight: bold;
+      color: #ff4fd8;
+      display: none;
+      text-shadow: 0 0 25px #ff4fd8;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+
+    @keyframes pop {
+      from { transform: scale(0); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="title">🎯 POP GREEN BALLOONS SAME YOUR AGE</div>
+<div id="hud">0 / 27</div>
+<div id="centerMsg">🎉 CONGRATULATIONS 🎉</div>
+<div id="finalMsg">💖 Happy Birthday My Love 💖</div>
+
+<canvas id="game"></canvas>
+
+<audio id="popSound">
+  <source src="https://www.soundjay.com/buttons/sounds/button-16.mp3">
+</audio>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let balloons = [];
+let particles = [];
+let knife = { x: 0, y: 0, active: false };
+
+let count = 0;
+let target = 27;
+let gameOver = false;
+
+let hud = document.getElementById("hud");
+let centerMsg = document.getElementById("centerMsg");
+let finalMsg = document.getElementById("finalMsg");
+let popSound = document.getElementById("popSound");
+
+// MULTI COLORS 🎨
+const colors = ["red", "green", "blue", "yellow", "purple", "orange", "pink"];
+
+// create balloon
+function createBalloon() {
+  if (gameOver) return;
+
+  let color = colors[Math.floor(Math.random() * colors.length)];
+  let isGreen = color === "green";
+
+  balloons.push({
+    x: Math.random() * canvas.width,
+    y: canvas.height + 60,
+    w: 35,
+    h: 45,
+    color: color,
+    isGreen: isGreen,
+    speed: 2 + Math.random() * 2.5,
+    popped: false
+  });
+}
+
+setInterval(createBalloon, 450);
+
+// pop effect
+function createPop(x, y, color) {
+  for (let i = 0; i < 15; i++) {
+    particles.push({
+      x, y,
+      vx: (Math.random() - 0.5) * 8,
+      vy: (Math.random() - 0.5) * 8,
+      alpha: 1,
+      color
+    });
+  }
+}
+
+// draw balloon
+function drawBalloon(b) {
+  ctx.fillStyle = b.color;
+  ctx.beginPath();
+  ctx.ellipse(b.x, b.y, b.w/2, b.h/2, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.strokeStyle = "#888";
+  ctx.beginPath();
+  ctx.moveTo(b.x, b.y + b.h/2);
+  ctx.lineTo(b.x, b.y + b.h);
+  ctx.stroke();
+}
+
+// game loop
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  balloons.forEach(b => {
+    if (!b.popped) {
+      drawBalloon(b);
+      b.y -= b.speed;
+
+      let dx = b.x - knife.x;
+      let dy = b.y - knife.y;
+      let dist = Math.sqrt(dx*dx + dy*dy);
+
+      if (!gameOver && knife.active && dist < 30) {
+        b.popped = true;
+
+        createPop(b.x, b.y, b.color);
+
+        popSound.currentTime = 0;
+        popSound.play();
+
+        if (b.isGreen) {
+          count++;
+          hud.innerText = `${count} / ${target}`;
+
+          if (count >= target) {
+            endGame();
+          }
+        }
+      }
+    }
+  });
+
+  // particles
+  particles.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.alpha -= 0.015;
+
+    ctx.globalAlpha = p.alpha;
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  });
+
+  particles = particles.filter(p => p.alpha > 0);
+
+  requestAnimationFrame(draw);
+}
+
+function endGame() {
+  gameOver = true;
+
+  centerMsg.style.display = "block";
+
+  setTimeout(() => {
+    centerMsg.style.display = "none";
+    finalMsg.style.display = "block";
+  }, 2500);
+
+  // navigation after win
+  setTimeout(() => {
+    localStorage.setItem("nextPage", "page6.html");
+    window.location.href = "loading.html";
+  }, 4500);
+}
+
+draw();
+// controls
+canvas.addEventListener("mousemove", e => {
+  knife.x = e.clientX;
+  knife.y = e.clientY;
+  knife.active = true;
+});
+
+canvas.addEventListener("touchmove", e => {
+  knife.x = e.touches[0].clientX;
+  knife.y = e.touches[0].clientY;
+  knife.active = true;
+});
+</script>
+
+</body>
+</html>

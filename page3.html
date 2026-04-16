@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Real Cake Cut 🎂</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: radial-gradient(circle,#1a1a2e,#000);
+    overflow:hidden;
+    font-family:sans-serif;
+}
+
+.scene{
+    position:relative;
+    width:340px;
+    height:340px;
+}
+
+.plate{
+    width:280px;
+    height:25px;
+    background:#ddd;
+    border-radius:50%;
+    position:absolute;
+    bottom:30px;
+    left:30px;
+}
+
+/* wrapper */
+.cake{
+    width:200px;
+    height:130px;
+    position:absolute;
+    bottom:60px;
+    left:70px;
+}
+
+/* left half */
+.left, .right{
+    position:absolute;
+    width:50%;
+    height:100%;
+    background:linear-gradient(#4b1d0e,#2b0f06);
+    top:0;
+    transition:1.2s ease;
+}
+
+/* cake shape */
+.left{
+    left:0;
+    border-radius:50% 0 0 25%;
+}
+.right{
+    right:0;
+    border-radius:0 50% 25% 0;
+}
+
+/* chocolate top */
+.left::before, .right::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:45px;
+    background:linear-gradient(#5a2a10,#3b170a);
+    top:0;
+}
+
+/* split move */
+.cut .left{
+    transform:translateX(-120px) rotate(-10deg);
+}
+
+.cut .right{
+    transform:translateX(120px) rotate(10deg);
+}
+
+/* knife */
+.knife{
+    width:150px;
+    height:18px;
+    position:absolute;
+    top:120px;
+    left:-180px;
+    transform:rotate(25deg);
+    transition:1.2s;
+}
+
+.knife::before{
+    content:"";
+    position:absolute;
+    width:55px;
+    height:18px;
+    background:#4b2e1f;
+    border-radius:5px;
+}
+
+.knife::after{
+    content:"";
+    position:absolute;
+    width:95px;
+    height:10px;
+    background:linear-gradient(90deg,#bbb,#fff,#ccc);
+    left:55px;
+    top:4px;
+}
+
+.cut .knife{
+    left:120px;
+}
+
+/* candles */
+.candle{
+    position:absolute;
+    width:8px;
+    height:28px;
+    background:#fff3c4;
+    top:-20px;
+}
+
+.flame{
+    width:10px;
+    height:10px;
+    background:orange;
+    border-radius:50%;
+    position:absolute;
+    top:-10px;
+    left:50%;
+    transform:translateX(-50%);
+    animation:flicker 0.2s infinite;
+    transition:0.5s;
+}
+
+@keyframes flicker{
+    0%{transform:translateX(-50%) scale(1);}
+    50%{transform:translateX(-50%) scale(1.3);}
+    100%{transform:translateX(-50%) scale(1);}
+}
+
+/* flame off */
+.off .flame{
+    opacity:0;
+    transform:translateX(-50%) scale(0);
+}
+
+/* age */
+.age{
+    position:absolute;
+    top:-80px;
+    left:80px;
+    font-size:44px;
+    font-weight:bold;
+    color:#ffd700;
+    text-shadow:0 0 15px orange;
+}
+
+/* button */
+#cutcake{
+    position:absolute;
+    bottom:55px;
+    padding:12px 20px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:#ff2e63;
+    color:white;
+    cursor:pointer;
+}
+
+#continue{
+    position:absolute;
+    bottom:1px;
+    padding:12px 20px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:#ff2e63;
+    color:white;
+    cursor:pointer;
+}
+
+/* confetti */
+.confetti{
+    position:absolute;
+    width:8px;
+    height:8px;
+    background:yellow;
+    top:-10px;
+    animation:fall 3s linear infinite;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+<div class="plate"></div>
+
+<div class="cake" id="cake">
+
+    <div class="left"></div>
+    <div class="right"></div>
+
+    <div class="knife" id="knife"></div>
+
+    <!-- candles -->
+    <div class="candle" style="left:75px;">
+        <div class="flame"></div>
+    </div>
+
+    <div class="candle" style="left:115px;">
+        <div class="flame"></div>
+    </div>
+
+    <div class="age" id="age">26</div>
+
+</div>
+
+</div>
+
+<button id="cutcake" onclick="cutCake()">🎂 Cut Cake</button>
+<button id="continue"  onclick="goNext()">Continue ➜</button>
+<script>
+function cutCake(){
+
+    let cake=document.getElementById("cake");
+    cake.classList.add("cut");
+
+    // candle off
+    setTimeout(()=>{
+        cake.classList.add("off");
+    },800);
+
+    // age change
+    setTimeout(()=>{
+        document.getElementById("age").innerText="27";
+    },700);
+
+    // confetti
+    for(let i=0;i<120;i++){
+        let c=document.createElement("div");
+        c.classList.add("confetti");
+        document.body.appendChild(c);
+
+        c.style.left=Math.random()*100+"vw";
+        c.style.background=["#ff0","#f0f","#0ff","#0f0","#f00"][Math.floor(Math.random()*5)];
+        c.style.animationDuration=(Math.random()*2+2)+"s";
+    }
+}
+
+function goNext(){
+localStorage.setItem("nextPage", "page4.html");
+setTimeout(()=>{
+  window.location.href = "loading.html";
+}, 100);}
+</script>
+
+</body>
+</html>

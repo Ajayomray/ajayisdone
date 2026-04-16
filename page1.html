@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Countdown Mobile Friendly</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #1a1a1a, #000);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            overflow-x: hidden;
+            padding: 15px;
+        }
+
+        #countdown-container {
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            color: #ff4757;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .timer {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .time-box {
+            background: rgba(34,34,34,0.9);
+            padding: 14px 10px;
+            border-radius: 14px;
+            min-width: 75px;
+            border: 2px solid rgba(255,71,87,0.7);
+        }
+
+        .time-box span {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .time-box p {
+            font-size: 0.7rem;
+            margin-top: 5px;
+            color: #bbb;
+        }
+
+        #celebration {
+            display: none;
+            padding: 20px;
+            max-width: 600px;
+        }
+
+        .birthday-msg {
+            font-size: 2rem;
+            color: #ff4757;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .cake-emoji {
+            font-size: 4rem;
+            margin: 15px 0;
+        }
+
+        #continue1 {
+            display: none;
+            padding: 12px 22px;
+            margin-top: 20px;
+            background: linear-gradient(135deg, #ff4757, #ff2e43);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 1.2rem; }
+            .time-box span { font-size: 1.5rem; }
+            .birthday-msg { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="countdown-container">
+        <h1>Please wait</h1>
+
+        <div class="timer">
+            <div class="time-box"><span id="seconds">3</span><p>Seconds</p></div>
+        </div>
+    </div>
+
+    <div id="celebration">
+        <h1 class="birthday-msg">Happy Birthday! Nimmu 🎂🎉</h1>
+
+        <div class="cake-emoji">🎂</div>
+
+        <button id="continue1">Continue ➜</button>
+
+        <p style="font-size: 1.1rem;">
+            "Tum duniya ki har khushi ki haqdar ho ❤️"
+        </p>
+    </div>
+
+<script>
+
+let timeLeft = 3;
+
+function startCountdown() {
+
+    let timer = setInterval(() => {
+
+        timeLeft--;
+
+        if (timeLeft <= 0) {
+
+            clearInterval(timer);
+
+            document.getElementById("countdown-container").style.display = "none";
+            document.getElementById("celebration").style.display = "block";
+            document.getElementById("continue1").style.display = "inline-block";
+
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+
+            return;
+        }
+
+        document.getElementById("seconds").innerText = timeLeft;
+
+    }, 1000);
+}
+
+startCountdown();
+
+/* BUTTON */
+document.getElementById("continue1").onclick = () => {
+    localStorage.setItem("nextPage", "page2.html");
+    window.location.href = "loading.html";
+};
+
+</script>
+
+</body>
+</html>

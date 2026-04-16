@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loading...</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: radial-gradient(circle at top, #0f172a, #020617);
+  font-family: Arial;
+  color:white;
+}
+
+/* center box */
+.loader-box{
+  text-align:center;
+  padding:25px;
+}
+
+/* animated ring */
+.circle{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  border:5px solid rgba(255,255,255,0.15);
+  border-top:5px solid #ff4d6d;
+  animation:spin 1s linear infinite;
+  margin:0 auto 20px;
+}
+
+@keyframes spin{
+  100%{transform:rotate(360deg);}
+}
+
+/* text */
+#text{
+  font-size:20px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+/* glowing dots */
+.glow{
+  display:inline-block;
+  color:#ff4d6d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="loader-box">
+
+  <div class="circle"></div>
+
+  <p id="text">
+    Loading<span class="glow" id="dots">...</span>
+  </p>
+
+</div>
+
+<script>
+let dots = 0;
+
+setInterval(()=>{
+  dots = (dots + 1) % 4;
+  document.getElementById("dots").innerText = ".".repeat(dots);
+}, 400);
+</script>
+
+<script>
+window.onload = function () {
+
+    const next = localStorage.getItem("nextPage");
+
+    if (!next) {
+        console.log("No next page found");
+        return;
+    }
+
+    let minTime = 2500;
+
+    setTimeout(() => {
+        window.location.href = next;
+    }, minTime);
+};
+</script>
+
+</body>
+</html>
